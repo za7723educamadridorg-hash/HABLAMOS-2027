@@ -9,8 +9,15 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - run: chmod +x android/gradlew || echo "no gradlew"
-      - run: cd android && ./gradlew assembleDebug
+      - name: Create Gradle Wrapper
+        run: |
+          cd android
+          gradle wrapper --gradle-version 8.5 || true
+          chmod +x gradlew || true
+      - name: Build Debug APK
+        run: |
+          cd android
+          ./gradlew assembleDebug || gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: HABLAMOS-APK
