@@ -12,7 +12,9 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - run: npm install
+      - run: pwd && ls -la
+      - run: cat package.json
+      - run: npm install --force
       - run: mkdir -p www && cp *.html www/index.html && ls -la www/
       - run: npx @capacitor/cli add android
       - run: npx @capacitor/cli sync android
