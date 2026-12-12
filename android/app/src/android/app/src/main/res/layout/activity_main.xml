@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#0B132B">
+
+    <!-- Header / Title Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="#1C2541"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:elevation="4dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="HABLAMOS"
+            android:textColor="#FFD700"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.1"/>
+
+        <TextView
+            android:id="@+id/txtStreak"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🔥 7 Días"
+            android:textColor="#FFD700"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:background="#0B132B"
+            android:padding="8dp"/>
+    </LinearLayout>
+
+    <!-- Content Frame / Screen Container -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="16dp">
+
+        <!-- SCREEN 1: HOME (LESSONS) -->
+        <LinearLayout
+            android:id="@+id/layoutHome"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tus Lecciones Diarias"
+                android:textColor="#FFD700"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp"/>
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- Lesson Card 1 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="#1C2541"
+                        android:padding="16dp"
+                        android:layout_marginBottom="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Lección 1: Saludos y Presentaciones"
+                            android:textColor="#FFFFFF"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:layout_marginBottom="4dp"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Aprende a saludar, presentarte y decir hola en español con confianza."
+                            android:textColor="#B0BEC5"
+                            android:textSize="14sp"
+                            android:layout_marginBottom="12dp"/>
+
+                        <Button
+                            android:id="@+id/btnPlayLesson1"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:text="Reproducir audio (TTS)"
+                            android:textColor="#0B132B"
+                            android:backgroundTint="#FFD700"
+                            android:textSize="12sp"/>
+                    </LinearLayout>
+
+                    <!-- Lesson Card 2 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="#1C2541"
+                        android:padding="16dp"
+                        android:layout_marginBottom="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Lección 2: En el Café (Práctica Real)"
+                            android:textColor="#FFFFFF"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:layout_marginBottom="4dp"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Pide un café con leche y un cruasán como un nativo."
+                            android:textColor="#B0BEC5"
+                            android:textSize="14sp"
+                            android:layout_marginBottom="12dp"/>
+
+                        <Button
+                            android:id="@+id/btnPlayLesson2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:text="Reproducir audio (TTS)"
+                            android:textColor="#0B132B"
+                            android:backgroundTint="#FFD700"
+                            android:textSize="12sp"/>
+                    </LinearLayout>
+
+                </LinearLayout>
+            </ScrollView>
+        </LinearLayout>
+
+        <!-- SCREEN 2: CONVERSATION (MIC & PRONUNCIATION) -->
+        <LinearLayout
+            android:id="@+id/layoutConversation"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:visibility="gone"
+            android:padding="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Práctica de Pronunciación"
+                android:textColor="#FFD700"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Di esta frase en español:"
+                android:textColor="#B0BEC5"
+                android:textSize="16sp"
+                android:layout_marginBottom="16dp"/>
+
+            <TextView
+                android:id="@+id/txtPhraseToSpeak"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Hola, ¿cómo estás hoy?"
+                android:textColor="#FFFFFF"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:layout_marginBottom="32dp"/>
+
+            <Button
+                android:id="@+id/btnSpeak"
+                android:layout_width="180dp"
+                android:layout_height="60dp"
+                android:text="🎙️ Hablar"
+                android:textColor="#0B132B"
+                android:backgroundTint="#FFD700"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="24dp"/>
+
+            <TextView
+                android:id="@+id/txtSpeechResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Pulsa 'Hablar' y pronuncia la frase..."
+                android:textColor="#FFD700"
+                android:textSize="16sp"
+                android:gravity="center"
+                android:background="#1C2541"
+                android:padding="16dp"/>
+        </LinearLayout>
+
+        <!-- SCREEN 3: VOCABULARY (OFFLINE STORAGE) -->
+        <LinearLayout
+            android:id="@+id/layoutVocabulary"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Vocabulario y Guardados Offline"
+                android:textColor="#FFD700"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="16dp">
+
+                <EditText
+                    android:id="@+id/edtWordInput"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:hint="Añadir palabra o frase..."
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#90A4AE"
+                    android:background="#1C2541"
+                    android:paddingHorizontal="12dp"
+                    android:textSize="14sp"/>
+
+                <Button
+                    android:id="@+id/btnSaveOffline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:text="Guardar"
+                    android:textColor="#0B132B"
+                    android:backgroundTint="#FFD700"
+                    android:layout_marginStart="8dp"/>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtSavedVocabulary"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:text="Tus palabras guardadas offline aparecerán aquí..."
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:background="#1C2541"
+                android:padding="16dp"/>
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <!-- Bottom Navigation Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="#1C2541"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:elevation="8dp">
+
+        <Button
+            android:id="@+id/navHome"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="🏠 Lecciones"
+            android:textColor="#FFD700"
+            android:background="?attr/selectableItemBackground"
+            android:textSize="12sp"/>
+
+        <Button
+            android:id="@+id/navConversation"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="🗣️ Hablar"
+            android:textColor="#FFD700"
+            android:background="?attr/selectableItemBackground"
+            android:textSize="12sp"/>
+
+        <Button
+            android:id="@+id/navVocabulary"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="📖 Vocabulario"
+            android:textColor="#FFD700"
+            android:background="?attr/selectableItemBackground"
+            android:textSize="12sp"/>
+
+    </LinearLayout>
+
+</LinearLayout>
